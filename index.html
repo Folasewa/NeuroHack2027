@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroHack challenges</title>
+<meta name="claude:search" content="A one-page hackathon website for NeuroHack, an open-data brain hackathon at CTU Prague in March 2027, run hybrid, with three challenge tracks and three prizes: Rock-Paper-Scissors decision decoding, Parkinson's disease EEG, and a COVID dataset challenge coming soon. It has a moving backdrop of grey 3D clay icons behind a frosted-glass title card, a scrolling vertical competition timeline, a competition path with problem track, participant guide, prizes and auditing, tabbed challenge briefs, a challenge-finder quiz, a sponsors section with placeholder logos, FAQ and a registration form. Light grey and white with a red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f2f4,#141517);--alt:light-dark(#e7e8eb,#1b1d20);--card:light-dark(#ffffff,#202226);--ink:light-dark(#1d1f23,#eceef1);--mute:light-dark(#5b6068,#a2a7af);--line:light-dark(#d9dbdf,#30333a);--red:light-dark(#e3343f,#ff4d57);--red2:light-dark(#fde8e9,#3a1c1f);--glass:light-dark(rgba(255,255,255,.62),rgba(32,34,38,.6));--shadow:light-dark(0 18px 50px rgba(30,33,40,.12),0 18px 50px rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:6px 16px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn.pri{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(227,52,63,.25)}.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rv{transition:opacity .7s ease,transform .7s ease}.js .rv.hide{opacity:0;transform:translateY(24px)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:50;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.sh{border-color:var(--line);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{flex:none}
+.links{display:flex;gap:2px;align-items:center}
+.links a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;transition:background .2s,color .2s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--alt)}
+.links .btn{color:#fff;margin-left:8px;min-height:42px;background:var(--red)}
+.links .btn:hover{background:var(--red);color:#fff}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:10px}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:transform .3s,opacity .3s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){.burger{display:block}.links{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--card);padding:8px 16px 20px;gap:2px;clip-path:inset(0 0 100% 0);transition:clip-path .35s ease;visibility:hidden;box-shadow:var(--shadow)}.links.open{clip-path:inset(0);visibility:visible}.links a{padding:14px 12px}.links .btn{margin:8px 0 0}}
+</style>
+<header id="top">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#home" aria-label="NeuroHack home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 17h5l2-6 4 12 3-9 2 3h6" fill="none" stroke="#e3343f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      NeuroHack
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#path">Competition path</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn pri" href="#register">Register</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(86vh,820px);display:grid;place-items:center;padding:clamp(48px,8vw,110px) max(5vw,16px);background:var(--bg);isolation:isolate}
+.layer{position:absolute;inset:-720px 0 0 0;height:calc(100% + 1440px);background-repeat:repeat;z-index:-2;will-change:transform}
+#far{opacity:.55;background-size:520px 520px;animation:drift 70s linear infinite}
+#near{background-size:720px 720px;animation:drift2 45s linear infinite}
+@keyframes drift{to{transform:translate3d(0,520px,0)}}
+@keyframes drift2{to{transform:translate3d(0,720px,0)}}
+:root[data-theme=dark] .layer{filter:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 40%,var(--bg) 100%);pointer-events:none}
+.glass{position:relative;width:min(100%,900px);text-align:center;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));border-radius:20px;padding:clamp(40px,6vw,64px) clamp(20px,5vw,56px) clamp(28px,4vw,44px);box-shadow:var(--shadow)}
+.glass .pill{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 6px 16px rgba(227,52,63,.3)}
+.glass h1{font-size:clamp(32px,5.2vw,58px);margin-bottom:16px}
+.where{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 0;font-weight:600;font-size:clamp(15px,1.6vw,18px);color:var(--ink);margin-bottom:26px}
+.where span{padding:0 14px;border-left:2px solid var(--ink)}
+.where span:first-child{border-left:0}
+.glass .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media(max-width:520px){.where{flex-direction:column}.where span{border-left:0;padding:0}}
+</style>
+<section class="hero" id="home">
+  <div class="layer" id="far" aria-hidden="true"></div>
+  <div class="layer" id="near" aria-hidden="true"></div>
+  <div class="glass">
+    <span class="pill">Open-data NeuroHack</span>
+    <h1>NeuroHack: three brain-data challenges, three prizes</h1>
+    <div class="where"><span>CTU, Prague</span><span>March 2027</span><span>Hybrid</span></div>
+    <div class="cta">
+      <a class="btn pri" href="#challenges">Explore the challenges</a>
+      <a class="btn ghost" href="#register">Register your team</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--card)}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts div{border-top:2px solid var(--ink);padding-top:12px}
+.facts b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em}
+.facts div:first-child b{color:var(--red)}
+.facts span{color:var(--mute);font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;background:var(--bg);border-radius:18px;padding:18px;transition:transform .25s}
+.steps li:hover{transform:translateX(6px)}
+.steps .n{width:52px;height:52px;border-radius:14px;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:800;font-size:22px}
+.steps h3{font-size:18px;margin:4px 0}.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.agrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap agrid">
+    <div class="rv">
+      <h2>What is NeuroHack?</h2>
+      <p class="lead">NeuroHack is a hands-on hackathon where neuroscientists, engineers, data scientists and curious students work together on real brain recordings.</p>
+      <p>Every challenge uses an openly licensed EEG dataset with clear documentation and an objective score. Part of each dataset is held back as a hidden test set, so results reflect how well a model generalises, not how well it memorises.</p>
+      <p>You choose one of three independent challenges. Each has its own data, its own question, its own leaderboard and its own prize. Join on site at CTU in Prague or take part online.</p>
+      <div class="facts">
+        <div><b>3</b><span>challenge tracks</span></div>
+        <div><b>3</b><span>prizes, one per track</span></div>
+        <div><b>Hybrid</b><span>on site or online</span></div>
+      </div>
+    </div>
+    <ol class="steps rv">
+      <li><span class="n">1</span><div><h3>Pick a challenge</h3><p>Read the three tracks and choose the question you want to work on.</p></div></li>
+      <li><span class="n">2</span><div><h3>Form a team</h3><p>Come with a team or join one at the kick-off. Mixed skill sets do best.</p></div></li>
+      <li><span class="n">3</span><div><h3>Build and submit</h3><p>Train on the released data and submit predictions for the hidden test set.</p></div></li>
+      <li><span class="n">4</span><div><h3>Present</h3><p>Share your method in a short talk. Clear, honest methods count as much as the score.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.tlsec{background:var(--bg)}
+.tlhead{text-align:center;margin:0 auto 48px;max-width:720px}
+.tlhead p{margin-inline:auto}
+.vt{position:relative;max-width:1000px;margin:0 auto;padding:10px 0}
+.vt .rail{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line);border-radius:2px}
+.vt .fill{position:absolute;left:0;top:0;width:100%;height:0;background:var(--red);border-radius:2px;transition:height .15s linear}
+.vt .fill::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--red2)}
+.ev{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;margin-bottom:34px}
+.ev:last-child{margin-bottom:0}
+.ev .dot{grid-column:2;justify-self:center;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:border-color .4s,transform .4s;z-index:1}
+.ev.past .dot{border-color:var(--red);transform:scale(1.15)}
+.ev .box{background:var(--card);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.ev:nth-child(odd) .box{grid-column:1;grid-row:1;text-align:right}
+.ev:nth-child(even) .box{grid-column:3;grid-row:1}
+.ev .when{display:inline-block;font-weight:700;font-size:14px;color:var(--red);margin-bottom:4px}
+.ev h3{margin:0 0 4px;font-size:19px}
+.ev p{margin:0;color:var(--mute);font-size:15px}
+.ev.key .box{background:var(--ink);color:var(--card)}
+.ev.key p{color:light-dark(#c9ccd1,#4a4e55)}
+.js .ev.hide:nth-child(odd) .box{transform:translateX(-40px);opacity:0}
+.js .ev.hide:nth-child(even) .box{transform:translateX(40px);opacity:0}
+@media(max-width:760px){.vt .rail{left:11px}.ev{grid-template-columns:24px minmax(0,1fr);gap:16px}.ev .dot{grid-column:1}.ev:nth-child(n) .box{grid-column:2;text-align:left}.js .ev.hide:nth-child(n) .box{transform:translateY(24px)}}
+</style>
+<section class="band tlsec" id="timeline">
+  <div class="wrap">
+    <div class="tlhead rv"><h2>Competition timeline</h2><p class="lead">From registration to the winners' announcement. Scroll down to follow the path.</p></div>
+    <div class="vt" id="vt"><div class="rail"><div class="fill" id="fill"></div></div></div>
+    <p class="small" style="text-align:center;margin-top:28px">Provisional schedule. Exact dates follow with the official announcement.</p>
+  </div>
+</section>
+
+<style>
+.path{background:var(--card)}
+.phead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.phead p{margin:0}
+.prow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:p}
+.pc{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--bg);border-radius:22px;padding:24px 22px;min-height:250px;border:2px solid transparent;transition:transform .3s,border-color .3s,box-shadow .3s,background .3s;overflow:hidden}
+.pc:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:var(--shadow);background:var(--card)}
+.pc .ic{width:56px;height:56px;border-radius:16px;background:var(--card);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.08);transition:background .3s,color .3s}
+.pc:hover .ic{background:var(--red);color:#fff}
+.pc .stage{font-size:13px;font-weight:600;color:var(--mute)}
+.pc h3{margin:0}
+.pc p{margin:0;color:var(--mute);font-size:15px}
+.pc .go{margin-top:auto;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--red)}
+.pc .go svg{transition:transform .3s}.pc:hover .go svg{transform:translateX(5px)}
+.pc:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:8px;height:8px}
+@media(max-width:980px){.prow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px;margin:0 -4px;scrollbar-width:none}.prow::-webkit-scrollbar{display:none}.pc{flex:0 0 min(78%,300px);scroll-snap-align:start}}
+</style>
+<section class="band path" id="path">
+  <div class="wrap">
+    <div class="phead rv"><div><h2>Competition path</h2><p class="lead">Everything you need, in the order you need it. Tap a step to go there.</p></div></div>
+    <div class="prow rv" id="prow">
+      <a class="pc" href="#challenges"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span class="stage">Step 1</span><h3>Problem track</h3><p>Three challenges, each with its own dataset, question and leaderboard. Pick one.</p><span class="go">Choose a challenge <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="pc" href="#guide"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span><span class="stage">Step 2</span><h3>Participant guide</h3><p>How to register, get the data, take part on site or online, and submit.</p><span class="go">Read the guide <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="pc" href="#prizes"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg></span><span class="stage">Step 3</span><h3>Prizes</h3><p>One prize for the winning team of each challenge track.</p><span class="go">See the prizes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="pc" href="#auditing"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="stage">Step 4</span><h3>Auditing</h3><p>How top submissions are checked for reproducibility and fair play before winners are named.</p><span class="go">How we audit <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.chal{background:var(--bg)}
+.chead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.chead p{margin:0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+.arrows button:hover{border-color:var(--red);transform:scale(1.06)}
+.arrows button:disabled{opacity:.35;cursor:default;transform:none}
+.slider{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 20px;margin:0 -4px;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.card{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card.sel{border-color:var(--red)}
+.card .art{height:180px;position:relative;display:block;background:light-dark(linear-gradient(160deg,#f6f7f8,#dfe1e4),linear-gradient(160deg,#2a2d31,#1b1d20))}
+.card .art svg{width:100%;height:100%;display:block}
+.card .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .kind{font-size:14px;font-weight:700;color:var(--red)}
+.card h3{margin:0}
+.card p{color:var(--mute);margin:0;font-size:15px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.card .meta span{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--mute)}
+.card .go{font-weight:700;display:flex;align-items:center;gap:6px;margin-top:6px}
+.badge{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots button{width:10px;height:10px;border-radius:999px;border:0;background:var(--line);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.dots button.on{width:28px;background:var(--red)}
+@media(max-width:1000px){.card{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:640px){.card{flex-basis:86%}}
+</style>
+<section class="band chal" id="challenges">
+  <div class="wrap">
+    <div class="chead rv">
+      <div><h2>Choose your challenge</h2><p class="lead">Three separate tracks, each with its own dataset, task, leaderboard and prize. Swipe or use the arrows, then tap a card for the full brief.</p></div>
+      <div class="arrows"><button id="prev" aria-label="Previous challenge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><button id="next" aria-label="Next challenge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
+    </div>
+    <div class="slider" id="slider" tabindex="0" aria-label="Challenge cards"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<style>
+.detail{background:var(--card)}
+.dhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end;margin-bottom:28px}
+.dhead .kind{color:var(--red);font-weight:700}
+.dq{background:var(--ink);color:var(--card);border-radius:20px;padding:22px 24px}
+.dq small{display:block;color:var(--red);font-weight:700;font-size:14px;margin-bottom:6px}
+.dq p{margin:0;font-weight:600;font-size:19px;line-height:1.4}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:28px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:48px;padding:0 18px;border:0;background:none;color:var(--mute);font:600 16px Inter,sans-serif;cursor:pointer;position:relative;transition:color .2s}
+.tabs button::after{content:"";position:absolute;left:12px;right:12px;bottom:-2px;height:3px;border-radius:3px;background:var(--red);transform:scaleX(0);transition:transform .3s}
+.tabs button[aria-selected=true]{color:var(--ink)}.tabs button[aria-selected=true]::after{transform:scaleX(1)}
+.panel{animation:fade .45s ease}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.stat{background:var(--bg);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-weight:800;font-size:26px;letter-spacing:-.02em}
+.stat span{color:var(--mute);font-size:14px}
+.list{margin:0 0 1em;padding-left:20px}.list li{margin-bottom:8px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--red);border-radius:6px;width:0;transition:width 1s ease}
+.bar.base .t i{background:var(--mute)}
+.res{display:grid;gap:12px}
+.res a{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg);border-radius:14px;padding:16px 18px;text-decoration:none;transition:transform .2s}
+.res a:hover{transform:translateX(4px)}
+.res a span{color:var(--mute);font-size:14px}
+.soonbox{background:var(--bg);border:2px dashed var(--line);border-radius:20px;padding:clamp(24px,4vw,40px);text-align:center}
+.soonbox p{margin:0 auto 18px}
+@media(max-width:800px){.dhead,.pgrid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:90px minmax(0,1fr) 58px}}
+</style>
+<section class="band detail" id="brief" aria-live="polite">
+  <div class="wrap" id="detail"></div>
+</section>
+
+<style>
+.guide{background:var(--bg)}
+.ggrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gi{background:var(--card);border-radius:18px;padding:20px;transition:transform .25s,box-shadow .25s}
+.gi:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.gi h3{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.gi h3 i{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.gi p{margin:0;color:var(--mute);font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.modes div{background:var(--ink);color:var(--card);border-radius:16px;padding:16px 18px}
+.modes b{display:block;font-size:18px}
+.modes span{font-size:14px;color:light-dark(#c9ccd1,#4a4e55)}
+@media(max-width:860px){.ggrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.gl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band guide" id="guide">
+  <div class="wrap ggrid">
+    <div class="rv">
+      <h2>Participant guide</h2>
+      <p class="lead">NeuroHack is hybrid: the same challenges, data and leaderboards whether you are in the room or online.</p>
+      <div class="modes"><div><b>On site</b><span>CTU, Prague, with mentors in the room</span></div><div><b>Online</b><span>Remote teams join briefings and submit the same way</span></div></div>
+    </div>
+    <div class="gl rv">
+      <div class="gi"><h3><i></i>Register</h3><p>Sign up as a team or on your own, and choose your challenge track.</p></div>
+      <div class="gi"><h3><i></i>Get the data</h3><p>Registered teams receive data access instructions and a starter notebook for their track.</p></div>
+      <div class="gi"><h3><i></i>Set up</h3><p>Bring a laptop with Python. We recommend MNE-Python, NumPy, SciPy and scikit-learn.</p></div>
+      <div class="gi"><h3><i></i>Submit</h3><p>Upload predictions for the hidden test set to your track's leaderboard, with a link to your code.</p></div>
+      <div class="gi"><h3><i></i>Validate fairly</h3><p>Split by subject or pair, never by trial. Leakage between train and test is disqualifying.</p></div>
+      <div class="gi"><h3><i></i>Present</h3><p>Give a short talk on your method and findings, on site or by video link.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.prizes{background:var(--card)}
+.przgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.prz{position:relative;background:var(--bg);border-radius:24px;padding:28px 24px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.prz:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.prz svg{width:84px;height:84px;display:block;margin-bottom:14px}
+.prz .kind{color:var(--red);font-weight:700;font-size:14px}
+.prz h3{margin:4px 0 8px}
+.prz p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.przgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band prizes" id="prizes">
+  <div class="wrap">
+    <div class="rv"><h2>Three challenges, three prizes</h2><p class="lead">Each challenge track has its own prize for the winning team, so you compete only with teams working on the same problem.</p></div>
+    <div class="przgrid rv" id="przgrid"></div>
+    <p class="small" style="margin-top:18px">Prize details will be announced with registration.</p>
+  </div>
+</section>
+
+<style>
+.audit{background:var(--bg)}
+.augrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.flow{display:grid;gap:12px}
+.fs{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border-radius:18px;padding:18px}
+.fs .k{width:44px;height:44px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center}
+.fs h3{font-size:17px;margin:2px 0 4px}.fs p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.augrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band audit" id="auditing">
+  <div class="wrap augrid">
+    <div class="rv">
+      <h2>Auditing</h2>
+      <p class="lead">A leaderboard score is not the final word. Before any prize is awarded, the top submissions on each track are audited.</p>
+      <p>Audits make sure winning results are reproducible, use only the data provided, and follow the validation rules. A team that fails the audit is replaced by the next team in the ranking.</p>
+    </div>
+    <div class="flow rv">
+      <div class="fs"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span><div><h3>Code submitted</h3><p>Top teams share their full code and environment with the organisers.</p></div></div>
+      <div class="fs"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span><div><h3>Results re-run</h3><p>Organisers re-run the pipeline and check that it reproduces the leaderboard predictions.</p></div></div>
+      <div class="fs"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><h3>Leakage check</h3><p>Splits, preprocessing and features are reviewed for any use of test labels or test subjects.</p></div></div>
+      <div class="fs"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Winners confirmed</h3><p>Audited teams are confirmed as winners and announced for each track.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.finder{background:var(--ink);color:var(--card)}
+.fgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.finder .lead{color:light-dark(#c9ccd1,#4a4e55)}
+.quiz{background:light-dark(rgba(255,255,255,.06),rgba(0,0,0,.05));border:1px solid light-dark(rgba(255,255,255,.14),rgba(0,0,0,.12));border-radius:24px;padding:clamp(20px,3vw,32px)}
+.qprog{height:6px;background:light-dark(rgba(255,255,255,.14),rgba(0,0,0,.12));border-radius:3px;margin-bottom:22px;overflow:hidden}
+.qprog i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.quiz h3{font-size:21px;margin:6px 0 16px}
+.quiz small{color:var(--red);font-weight:700}
+.opts{display:grid;gap:10px}
+.opts button{min-height:52px;text-align:left;padding:12px 18px;border-radius:14px;border:2px solid light-dark(rgba(255,255,255,.18),rgba(0,0,0,.15));background:transparent;color:inherit;font:500 16px Inter,sans-serif;cursor:pointer;transition:border-color .2s,transform .2s}
+.opts button:hover{border-color:var(--red);transform:translateX(4px)}
+.qres{animation:fade .45s ease}
+.qres .pick{font-weight:800;font-size:30px;margin:6px 0 10px;letter-spacing:-.02em}
+.qbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band finder" id="finder">
+  <div class="wrap fgrid">
+    <div class="rv">
+      <h2>Not sure which track fits you?</h2>
+      <p class="lead">Answer three quick questions and we will suggest a challenge. You can still join any track you like.</p>
+    </div>
+    <div class="quiz rv" id="quiz"></div>
+  </div>
+</section>
+
+<style>
+.spons{background:var(--card)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.shead p{margin:0}
+.tier{margin-top:22px}
+.tier h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:12px}
+.logos{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
+.logo-ph{height:var(--h,110px);border-radius:18px;background:var(--bg);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:13px;font-weight:600;transition:transform .25s,border-color .25s}
+.logo-ph:hover{transform:translateY(-4px);border-color:var(--red)}
+.logo-ph svg{opacity:.75}
+@media(max-width:760px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band spons" id="sponsors">
+  <div class="wrap">
+    <div class="shead rv"><div><h2>Sponsors</h2><p class="lead">NeuroHack is made possible by organisations that support open neuroscience. Sponsors will be announced soon.</p></div><a class="btn ghost" href="#register">Become a sponsor</a></div>
+    <div class="rv" id="tiers"></div>
+    <p class="small" style="margin-top:18px">Placeholder logos. Sponsor names will appear here once confirmed.</p>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--bg)}
+.fqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.acc{display:grid;gap:10px}
+.acc details{background:var(--card);border-radius:16px;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:11px;height:11px;flex:none;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(45deg);transition:transform .3s;margin-top:-6px}
+.acc details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc .a{padding:0 20px 18px;color:var(--mute)}
+.acc .a p{margin:0}
+@media(max-width:800px){.fqgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap fqgrid">
+    <div class="rv"><h2>Questions</h2><p class="lead">Can't find your answer? Ask the organisers when you register and we will get back to you.</p></div>
+    <div class="acc rv">
+      <details><summary>Do I need EEG experience?</summary><div class="a"><p>No. Each track has a starter notebook and a baseline. Teams that mix neuroscience, signal processing and machine learning skills tend to do best.</p></div></details>
+      <details><summary>Can I take part online?</summary><div class="a"><p>Yes. NeuroHack is hybrid. Online teams work on the same data, submit to the same leaderboards and are eligible for the same prizes.</p></div></details>
+      <details><summary>Can I switch challenges during the event?</summary><div class="a"><p>Each team submits to one track so leaderboards stay fair. Individuals can change teams before the leaderboard opens.</p></div></details>
+      <details><summary>How are submissions scored?</summary><div class="a"><p>Each track scores predictions on a hidden test set using the metric in its brief. Top submissions are then audited before winners are confirmed.</p></div></details>
+      <details><summary>Who owns the code we write?</summary><div class="a"><p>You do. We encourage teams to publish their code under an open licence, in the spirit of the open datasets the challenges are built on.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.reg{background:var(--card)}
+.rgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+form{background:var(--bg);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);transition:border-color .2s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
+.err{color:var(--red);font-size:13px;font-weight:500}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:grid;gap:2px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;transition:border-color .2s,transform .2s;height:100%}
+.choice span small{font-weight:400;color:var(--mute);font-size:13px}
+.choice input:checked+span{border-color:var(--red);transform:translateY(-2px)}
+.choice input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.done{background:var(--ink);color:var(--card);border-radius:24px;padding:clamp(24px,4vw,40px);animation:fade .5s ease}
+.done h3{font-size:28px}
+@media(max-width:800px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.row2,.choices{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band reg" id="register">
+  <div class="wrap rgrid">
+    <div class="rv">
+      <h2>Register your interest</h2>
+      <p class="lead">Tell us who you are, which challenge you want to join and how you will take part. We will send data access, starter code and event details to registered participants.</p>
+      <p class="small">Registration opens officially with the event announcement. Entries made here stay in this browser only until then.</p>
+    </div>
+    <div id="regbox">
+      <form id="form" novalidate>
+        <div class="row2">
+          <label for="f-name">Full name<input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></label>
+          <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></label>
+        </div>
+        <div class="row2">
+          <label for="f-team">Team name<input id="f-team" name="team" placeholder="Optional"></label>
+          <label for="f-mode">Taking part
+            <select id="f-mode" name="mode"><option>On site at CTU, Prague</option><option>Online</option><option>Not sure yet</option></select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Challenge</legend>
+          <div class="choices" id="choices"></div>
+          <span class="err" id="e-ch"></span>
+        </fieldset>
+        <label for="f-msg">Anything we should know?<textarea id="f-msg" name="msg" rows="3" placeholder="Skills, teammates, questions"></textarea></label>
+        <button class="btn pri" type="submit">Register interest</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:light-dark(#c9ccd1,#4a4e55);padding:40px max(5vw,16px)}
+.fwrap{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--card)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px}
+footer nav a{color:inherit;text-decoration:none;padding:8px 10px;border-radius:8px}
+footer nav a:hover{color:var(--card)}
+.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+</style>
+<footer>
+  <div class="fwrap">
+    <a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 17h5l2-6 4 12 3-9 2 3h6" fill="none" stroke="#e3343f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>NeuroHack</a>
+    <nav aria-label="Footer"><a href="#about">About</a><a href="#timeline">Timeline</a><a href="#path">Competition path</a><a href="#challenges">Challenges</a><a href="#sponsors">Sponsors</a><a href="#register">Register</a></nav>
+    <span>CTU, Prague · March 2027 · Hybrid</span>
+  </div>
+</footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+
+/* ---------- Clay icons (3D-shaded SVG, 100x100) ---------- */
+const P=dark()?{hi:'#7a7e85',mid:'#4b4e54',lo:'#2c2e32',ln:'#24262a',sh:'rgba(0,0,0,.55)'}:{hi:'#ffffff',mid:'#c3c6cb',lo:'#8e9298',ln:'#9a9ea4',sh:'rgba(40,44,52,.28)'};
+const defs=`<defs><radialGradient id="g" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${P.hi}"/><stop offset=".55" stop-color="${P.mid}"/><stop offset="1" stop-color="${P.lo}"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.hi}"/><stop offset="1" stop-color="${P.lo}"/></linearGradient><radialGradient id="sh"><stop offset="0" stop-color="${P.sh}"/><stop offset="1" stop-color="${P.sh}" stop-opacity="0"/></radialGradient><radialGradient id="rd" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ff8a90"/><stop offset=".6" stop-color="#e3343f"/><stop offset="1" stop-color="#a51d26"/></radialGradient></defs>`;
+const shadow=(cx=50,cy=92,rx=34)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.22}" fill="url(#sh)"/>`;
+const I={
+brain:`${shadow()}<path d="M18 52c-6-18 8-36 30-36 24 0 38 14 34 32-1 10-8 17-16 19-4 9-14 12-22 9-8 5-19 3-23-5-6-4-6-12-3-19z" fill="url(#g)"/><path d="M30 30c6 4 6 12 0 16M50 22c-4 9 3 15 10 12M66 32c-6 6 0 14 8 13M24 56c8 0 12 7 8 13M48 50c6 6 3 15-5 16M62 56c5-2 10 1 10 6" stroke="${P.ln}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M60 70c4 6 6 12 4 18" stroke="url(#gl)" stroke-width="9" stroke-linecap="round" fill="none"/>`,
+head:`${shadow()}<path d="M30 86c0-10 4-16 10-20-10-6-16-16-16-28 0-16 12-28 28-28s28 12 28 28c0 6-1 10-3 14l5 9-6 2c0 8-4 12-12 12h-4v11z" fill="url(#g)"/><path d="M28 34c2-14 12-22 25-22 14 0 24 9 26 21" stroke="${P.ln}" stroke-width="2.2" fill="none"/>${[[32,26],[44,17],[58,17],[70,26],[38,36],[52,30],[66,36]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="url(#rd)"/>`).join('')}`,
+hand:`${shadow(50,93,26)}<path d="M34 88l-4-30c-1-5 6-7 8-2l3 10V22c0-6 8-6 8 0v24-28c0-6 8-6 8 0v28-24c0-6 8-6 8 0v26-18c0-6 8-6 8 0v34c0 14-8 24-20 24z" fill="url(#g)"/><path d="M49 46V30M57 46V28M65 48V34" stroke="${P.ln}" stroke-width="1.6" opacity=".5"/>`,
+mouse:`${shadow(50,90,36)}<path d="M86 74c8 4 10 12 4 16" stroke="url(#gl)" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="54" cy="68" rx="32" ry="20" fill="url(#g)"/><circle cx="26" cy="58" r="16" fill="url(#g)"/><circle cx="24" cy="40" r="9" fill="url(#g)"/><circle cx="38" cy="42" r="9" fill="url(#g)"/><circle cx="18" cy="56" r="2.4" fill="${P.lo}"/><circle cx="11" cy="62" r="2.2" fill="${P.lo}"/>`,
+worm:`${shadow(50,90,30)}<path d="M24 70c-8-20 6-42 28-42 18 0 28 14 24 28-3 10-14 14-22 8" stroke="url(#gl)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M24 70c-8-20 6-42 28-42 18 0 28 14 24 28" stroke="${P.hi}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6" transform="translate(-2 -3)"/>`,
+torso:`${shadow()}<path d="M14 90c0-20 10-30 24-34-6-4-9-10-9-18 0-11 9-20 21-20s21 9 21 20c0 8-3 14-9 18 14 4 24 14 24 34z" fill="url(#g)"/><path d="M40 68c4 4 16 4 20 0M50 60v26" stroke="${P.ln}" stroke-width="2" fill="none" opacity=".7"/>`,
+neuron:`${shadow(50,92,30)}<g stroke="url(#gl)" stroke-linecap="round" fill="none"><path d="M50 50L22 24M50 50L80 22M50 50L16 58M50 50L60 90M50 50L86 60" stroke-width="7"/><path d="M22 24l-8 2M22 24l2-9M80 22l9 2M16 58l-6 6M86 60l6 6" stroke-width="4"/></g><circle cx="50" cy="50" r="15" fill="url(#g)"/><circle cx="46" cy="46" r="5" fill="${P.hi}" opacity=".7"/>`,
+monkey:`${shadow()}<circle cx="18" cy="48" r="11" fill="url(#g)"/><circle cx="82" cy="48" r="11" fill="url(#g)"/><circle cx="50" cy="48" r="32" fill="url(#g)"/><ellipse cx="50" cy="62" rx="20" ry="14" fill="${P.hi}" opacity=".55"/><circle cx="40" cy="44" r="4" fill="${P.lo}"/><circle cx="60" cy="44" r="4" fill="${P.lo}"/><path d="M42 66c5 4 11 4 16 0" stroke="${P.lo}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+};
+const svgIcon=(k,size=100)=>`<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">${defs}${I[k]}</svg>`;
+
+/* ---------- Moving backdrop tiles ---------- */
+const keys=Object.keys(I);
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+function tile(S,n,base){
+ const cell=S/n;let g='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+  const k=keys[(r*n+c+r)%keys.length],sz=base*(.75+rnd()*.5),x=c*cell+(cell-sz)*rnd(),y=r*cell+(cell-sz)*rnd(),rot=(rnd()-.5)*50;
+  g+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)} ${sz/2} ${sz/2}) scale(${(sz/100).toFixed(3)})">${I[k]}</g>`;
+ }
+ return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">${defs}${g}</svg>`)}")`;
+}
+document.getElementById('near').style.backgroundImage=tile(720,4,104);
+document.getElementById('far').style.backgroundImage=tile(520,4,62);
+
+/* ---------- Timeline ---------- */
+const T=[
+ ['January 2027','Registration opens','Teams and individuals sign up and choose a challenge track.'],
+ ['February 2027','Datasets and starter kits released','Registered teams get data access and a baseline notebook for their track.'],
+ ['February 2027','Registration closes','Final team lists confirmed for each track.'],
+ ['March 2027','NeuroHack kick-off','Challenge briefings at CTU, Prague, streamed live for online teams.',1],
+ ['March 2027','Leaderboards open','Teams submit predictions on the hidden test set.'],
+ ['March 2027','Final submissions and presentations','Last predictions are in; teams present their methods.'],
+ ['After the event','Auditing','Top submissions on each track are re-run and checked.'],
+ ['After auditing','Winners announced','Three prizes, one for each challenge track.',1]
+];
+const vt=document.getElementById('vt');
+vt.insertAdjacentHTML('beforeend',T.map(e=>`<div class="ev${e[3]?' key':''}"><span class="dot"></span><div class="box"><span class="when">${esc(e[0])}</span><h3>${esc(e[1])}</h3><p>${esc(e[2])}</p></div></div>`).join(''));
+const evs=[...vt.querySelectorAll('.ev')],fill=document.getElementById('fill');
+function tl(){
+ const r=vt.getBoundingClientRect(),mid=innerHeight*.6;
+ const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
+ fill.style.height=(p*100)+'%';
+ evs.forEach(e=>{const d=e.querySelector('.dot').getBoundingClientRect();e.classList.toggle('past',d.top<mid)});
+}
+
+/* ---------- Challenge data ---------- */
+const C=[
+{id:'rps',kind:'Challenge A · Social decision-making',title:'Rock, Paper, Scissors',short:'Decode what a player is about to choose from their brain activity while two people play head-to-head.',meta:['EEG hyperscanning','62 participants','3-class decoding'],icon:'hand',
+ q:'Can you tell from the EEG which move a player is going to make, before the choice is revealed?',
+ overview:`<p>Rock-Paper-Scissors looks like a game of pure chance. The best strategy is to be completely random, yet people are not: they carry over habits from previous rounds, react to wins and losses, and try to read their opponent.</p><p>This dataset records the EEG of <b>both players at the same time</b> (hyperscanning) while pairs play a computerised version of the game, so competitive decisions can be studied as they happen, in two interacting brains.</p><p>Your job is to turn this into a decoding problem: predict the move from neural data, and find out which signals carry the decision.</p>`,
+ stats:[['62','participants'],['31','player pairs'],['3','classes: rock, paper, scissors'],['2','brains recorded at once']],
+ dataset:`<p>The recordings come from the open dataset released with <i>Neural decoding of competitive decision-making in Rock–Paper–Scissors</i> (Moerel et al., 2025, Social Cognitive and Affective Neuroscience). Pairs played repeated rounds while EEG was recorded from both players simultaneously.</p><ul class="list"><li>Continuous EEG for both players in each pair, with trial event markers</li><li>Behavioural log for every round: each player's choice and the outcome</li><li>Trials grouped by pair, so you can model each player alone or the pair together</li></ul><p>The original study found behavioural biases, and that losing players carried more information about previous trials, a useful hint for feature design.</p>`,
+ task:`<h3>The challenge</h3><p>Develop machine-learning and deep-learning models to decode a player's upcoming Rock-Paper-Scissors choice from pre-response EEG signals.</p><ul class="list"><li><b>Input:</b> EEG recorded during the pre-response decision period</li><li><b>Target:</b> the player's eventual choice: rock, paper or scissors</li><li><b>Metrics:</b> balanced accuracy and macro-F1</li><li><b>Existing baseline:</b> regularised LDA from the original paper</li></ul><h3>Why it is open</h3><p>The original study used regularised LDA to decode the player's current and previous responses and the opponent's responses, and reported above-chance decoding for several targets and time windows. It did not compare multiple ML or DL architectures, so there is clear room to improve.</p>`,
+ metric:{name:'Balanced accuracy and macro-F1',desc:'Three balanced classes, so chance is 33.3%. Your model is compared against the regularised LDA baseline from the original paper. The paper’s Markov chain model predicts responses from previous game choices only; it is a behavioural reference, not an EEG classifier.',bars:[['Chance',33.3,'33.3%',1],['Your model',100,'Beat LDA',0,1]]},
+ res:[['Original paper (open access)','doi.org/10.1093/scan/nsaf101','https://doi.org/10.1093/scan/nsaf101'],['Starter notebook','Shared with registered teams','#register'],['MNE-Python decoding tutorial','mne.tools','https://mne.tools/stable/auto_tutorials/machine-learning/50_decoding.html']]},
+{id:'pd',kind:'Challenge B · Clinical neuroscience',title:'PD-EEG: Parkinson’s disease',short:'Train on resting-state EEG, then predict motor severity (UPDRS Part III) from EEG recorded while walking.',meta:['Resting & walking EEG','UPDRS III regression','Cross-condition'],icon:'brain',
+ q:'Can resting-state EEG predict Parkinson’s disease motor severity during walking?',
+ overview:`<p>Parkinson’s disease is usually assessed in the clinic with the UPDRS Part III motor examination. An EEG marker of motor severity could make that assessment more objective and easier to repeat.</p><p>This dataset records EEG from people with Parkinson’s disease both <b>at rest</b> and <b>while walking</b>. Previous work used it to find neurophysiological subtypes of the disease and to tell patients from healthy controls, but not to predict how severe the motor symptoms are.</p><p>Your job is to learn from resting EEG and show that the model still works when the brain is busy walking: a harder, cross-condition test of whether an EEG marker is real.</p>`,
+ stats:[['Rest → Walk','train on rest, test on walking'],['UPDRS III','motor severity target'],['MAE · RMSE','scoring metrics'],['0.84','published balanced accuracy, PD vs controls']],
+ dataset:`<p>The dataset comes with two published studies:</p><ul class="list"><li><i>Electroencephalography-Based Clustering Reveals Robust Neurophysiological Subtypes in Parkinson’s Disease</i>: extracted EEG features and used unsupervised clustering, finding a three-cluster solution with distinct neurophysiological profiles. It is not a machine-learning classification benchmark.</li><li><i>Attention-Guided Rest–Walk EEG Modeling for Parkinson’s Disease Classification Using CNN Features and Transformer Encoding</i>: built an EEG-only framework, NeuroAtten-PD, to distinguish people with PD from healthy controls, and benchmarked it against six classical and four deep-learning models.</li></ul><p>Neither study predicts UPDRS Part III severity, which is what makes this challenge new.</p>`,
+ task:`<h3>The challenge</h3><p>Build a model that learns motor severity from resting-state EEG and predicts it from walking-state EEG.</p><ul class="list"><li><b>Training input:</b> resting-state EEG recordings</li><li><b>Training target:</b> UPDRS Part III score</li><li><b>Test input:</b> walking-state EEG recordings</li><li><b>Test target:</b> UPDRS Part III score</li><li><b>Metrics:</b> MAE and RMSE</li><li><b>Evaluation:</b> k-fold cross-validation</li></ul><h3>Published reference: PD vs controls</h3><p>For context, these are the classification benchmarks from the NeuroAtten-PD paper (balanced accuracy):</p>`+`<div class="bars">${[['ExtraTrees (best classical)',71],['EEGNet-Lite',78],['ShallowConvNet-Lite',82],['NeuroAtten-PD',84]].map(b=>`<div class="bar${b[1]<84?' base':''}"><span>${b[0]}</span><span class="t"><i data-w="${b[1]}"></i></span><b>${(b[1]/100).toFixed(2)}</b></div>`).join('')}</div>`,
+ metric:{name:'MAE and RMSE on UPDRS Part III',lb:false,desc:'Lower is better. Models are trained on resting-state EEG and evaluated on walking-state EEG with k-fold cross-validation, keeping each participant in a single fold. There is no published severity baseline yet, so an organiser baseline will be shared with registered teams.',bars:[['Organiser baseline',100,'Shared soon',1],['Your model',70,'Lower error',0,1]]},
+ res:[['Clustering paper: neurophysiological subtypes in PD','Dataset paper',null],['NeuroAtten-PD: rest–walk EEG modelling for PD classification','Benchmark paper',null],['Starter notebook','Shared with registered teams','#register']]},
+{id:'covid',kind:'Challenge C · Coming soon',title:'COVID dataset',short:'A third challenge on brain data and COVID-19. The dataset and challenge statement are being finalised.',meta:['Details soon'],soon:true,icon:'neuron',
+ q:'The challenge statement for this track will be published soon.'}
+];
+
+/* ---------- Slider ---------- */
+const slider=document.getElementById('slider'),dots=document.getElementById('dots');
+const artFor=c=>`<svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${defs}<g transform="translate(18 104) rotate(-18) scale(.5)" opacity=".7">${I[keys[(keys.indexOf(c.icon)+2)%keys.length]]}</g><g transform="translate(232 18) rotate(16) scale(.5)" opacity=".7">${I[keys[(keys.indexOf(c.icon)+4)%keys.length]]}</g><g transform="translate(85 10) scale(1.3)">${I[c.icon]}</g></svg>`;
+slider.innerHTML=C.map((c,i)=>`<button class="card" data-i="${i}" aria-label="Open brief: ${esc(c.title)}"><span class="art">${artFor(c)}${c.soon?'<span class="badge">Coming soon</span>':''}</span><span class="body"><span class="kind">${esc(c.kind)}</span><h3>${esc(c.title)}</h3><p>${esc(c.short)}</p><span class="meta">${c.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</span><span class="go">${c.soon?'Register interest':'Read the brief'} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>`).join('');
+dots.innerHTML=C.map((c,i)=>`<button aria-label="Go to ${esc(c.title)}" data-i="${i}"></button>`).join('');
+const cards=[...slider.children],dotEls=[...dots.children];
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));slider.scrollTo({left:cards[i].offsetLeft-slider.offsetLeft-4,behavior:reduce?'auto':'smooth'})};
+const curIdx=()=>{let best=0,d=1e9;cards.forEach((c,i)=>{const v=Math.abs(c.offsetLeft-slider.offsetLeft-4-slider.scrollLeft);if(v<d){d=v;best=i}});return best};
+const sync=()=>{const i=curIdx();dotEls.forEach((d,j)=>d.classList.toggle('on',j===i));prev.disabled=slider.scrollLeft<4;next.disabled=slider.scrollLeft+slider.clientWidth>=slider.scrollWidth-4};
+slider.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+addEventListener('resize',()=>{sync();tl()});
+prev.onclick=()=>go(curIdx()-1);next.onclick=()=>go(curIdx()+1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+slider.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(curIdx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(curIdx()-1)}});
+sync();
+
+/* ---------- Prizes ---------- */
+document.getElementById('przgrid').innerHTML=C.map(c=>`<div class="prz">${svgIcon(c.icon,84)}<span class="kind">${esc(c.kind.split(' · ')[0])} prize</span><h3>${esc(c.title)}</h3><p>Awarded to the top-ranked team on this track after auditing.</p></div>`).join('');
+
+/* ---------- Sponsors (placeholders) ---------- */
+const ph=`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>`;
+document.getElementById('tiers').innerHTML=[['Headline sponsor',1,150],['Gold sponsors',3,120],['Partners',4,100]].map(([t,n,h])=>`<div class="tier"><h3>${t}</h3><div class="logos" style="--n:${n};--h:${h}px">${Array.from({length:n},()=>`<div class="logo-ph">${ph}<span>Sponsor logo</span></div>`).join('')}</div></div>`).join('');
+
+/* ---------- Detail ---------- */
+const detail=document.getElementById('detail');
+let cur=0,tab='overview';
+const tabsFor=c=>c.soon?[]:[['overview','Overview'],['dataset','Dataset'],['task','Challenge'],['metric','Evaluation'],['res','Resources']];
+const statHTML=c=>`<div class="stats">${c.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`;
+function panel(c,t){
+ if(t==='overview')return `<div class="pgrid"><div>${c.overview}</div>${statHTML(c)}</div>`;
+ if(t==='dataset')return `<div class="pgrid"><div>${c.dataset}</div>${statHTML(c)}</div>`;
+ if(t==='task')return `<div style="max-width:780px">${c.task}</div>`;
+ if(t==='metric'){const m=c.metric;return `<div class="pgrid"><div><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p>${m.lb===false?'<p>Top-ranked solutions are audited before winners are confirmed.</p>':'<p>The leaderboard shows scores on a public part of the test set; final ranking uses the private part, followed by auditing.</p>'}</div><div><div class="bars">${m.bars.map(b=>`<div class="bar${b[3]?' base':''}" style="grid-template-columns:120px minmax(0,1fr) auto"><span>${esc(b[0])}</span><span class="t"><i data-w="${b[1]}"${b[4]?' style="background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px)"':''}></i></span><b>${esc(b[2])}</b></div>`).join('')}</div><p class="small">The reference your model must clearly beat.</p></div></div>`}
+ if(t==='res')return `<div class="res" style="max-width:780px">${c.res.map(r=>!r[2]?`<a role="note" style="cursor:default"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></a>`:r[2][0]==='#'?`<a href="${esc(r[2])}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></a>`:`<a href="${esc(r[2])}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[1])} ↗</span></a>`).join('')}</div>`;
+ return '';
+}
+function render(){
+ const c=C[cur],tabs=tabsFor(c);
+ cards.forEach((k,i)=>k.classList.toggle('sel',i===cur));
+ detail.innerHTML=`<div class="dhead"><div><span class="kind">${esc(c.kind)}</span><h2 style="margin-top:6px">${esc(c.title)}</h2><p class="lead" style="margin:0">${esc(c.short)}</p></div><div class="dq"><small>Challenge statement</small><p>${esc(c.q)}</p></div></div>`+
+ (c.soon?`<div class="soonbox"><h3>Dataset and brief coming soon</h3><p>The organising team is finalising the COVID dataset and the challenge question for this track. Register your interest and you will be the first to hear when the brief is published.</p><a class="btn pri" href="#register" data-pick="covid">Register interest</a></div>`:
+ `<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${k===tab}" aria-controls="tp" data-t="${k}">${l}</button>`).join('')}</div><div class="panel" id="tp" role="tabpanel" aria-labelledby="tab-${tab}">${panel(c,tab)}</div><div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn pri" href="#register" data-pick="${c.id}">Join this challenge</a></div>`);
+ requestAnimationFrame(()=>detail.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'));
+}
+function open(i,scroll){cur=i;tab='overview';render();try{localStorage.setItem('bh-ch',C[i].id)}catch(e){}if(scroll)document.getElementById('brief').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+slider.onclick=e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i,true)};
+detail.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;render();document.getElementById('tab-'+tab).focus()}});
+detail.addEventListener('keydown',e=>{const t=e.target.closest('[role=tab]');if(!t)return;const ks=tabsFor(C[cur]).map(x=>x[0]);let j=ks.indexOf(tab);if(e.key==='ArrowRight')j=(j+1)%ks.length;else if(e.key==='ArrowLeft')j=(j-1+ks.length)%ks.length;else return;e.preventDefault();tab=ks[j];render();document.getElementById('tab-'+tab).focus()});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p)pick(p.dataset.pick)});
+try{const s=localStorage.getItem('bh-ch');const k=C.findIndex(c=>c.id===s);if(k>=0)cur=k}catch(e){}
+render();
+
+/* ---------- Quiz ---------- */
+const Q=[
+ {q:'What draws you in most?',o:[['Decoding decisions and social behaviour','rps'],['Medical questions and patient impact','pd'],['Public health and emerging data','covid']]},
+ {q:'Which kind of problem do you enjoy?',o:[['Many trials, multi-class classification','rps'],['Regression that must transfer from rest to walking','pd'],['Exploring a fresh, less charted dataset','covid']]},
+ {q:'Pick a signal you would like to dig into',o:[['Fast brain responses around a choice','rps'],['Motor severity in Parkinson’s disease','pd'],['Long-term effects on cognition','covid']]}
+];
+const quiz=document.getElementById('quiz');let qi=0,score={};
+function drawQ(){
+ if(qi<Q.length){const q=Q[qi];quiz.innerHTML=`<div class="qprog"><i style="width:${qi/Q.length*100}%"></i></div><small>Question ${qi+1} of ${Q.length}</small><h3>${esc(q.q)}</h3><div class="opts">${q.o.map(o=>`<button data-v="${o[1]}">${esc(o[0])}</button>`).join('')}</div>`;return}
+ const best=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0],c=C.find(x=>x.id===best);
+ quiz.innerHTML=`<div class="qprog"><i style="width:100%"></i></div><div class="qres"><small>Your best match</small><div class="pick">${esc(c.title)}</div><p>${esc(c.short)}</p><div class="qbtns"><button class="btn pri" id="qopen">See this challenge</button><button class="btn ghost" id="qagain">Start again</button></div></div>`;
+ document.getElementById('qopen').onclick=()=>open(C.indexOf(c),true);
+ document.getElementById('qagain').onclick=()=>{qi=0;score={};drawQ()};
+}
+quiz.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;score[b.dataset.v]=(score[b.dataset.v]||0)+1;qi++;drawQ()});
+drawQ();
+
+/* ---------- Form ---------- */
+const choices=document.getElementById('choices');
+choices.innerHTML=C.map(c=>`<label class="choice"><input type="radio" name="ch" value="${c.id}" id="ch-${c.id}"><span>${esc(c.title)}<small>${c.soon?'Coming soon':esc(c.meta[0])}</small></span></label>`).join('');
+function pick(id){const r=document.getElementById('ch-'+id);if(r)r.checked=true}
+pick(C[cur].id);
+const form=document.getElementById('form'),regbox=document.getElementById('regbox');
+const fields=['name','email','team','mode','msg'];
+try{const d=JSON.parse(localStorage.getItem('bh-draft')||'{}');fields.forEach(f=>{if(d[f])form.elements[f].value=d[f]});if(d.ch)pick(d.ch)}catch(e){}
+form.addEventListener('input',()=>{try{const d={};fields.forEach(f=>d[f]=form.elements[f].value);d.ch=(form.querySelector('[name=ch]:checked')||{}).value;localStorage.setItem('bh-draft',JSON.stringify(d))}catch(e){}});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=form.elements.name.value.trim(),m=form.elements.email.value.trim(),ch=form.querySelector('[name=ch]:checked');
+ let ok=true;
+ document.getElementById('e-name').textContent=n?'':(ok=false,'Please enter your name.');
+ document.getElementById('e-email').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'':(ok=false,'Please enter a valid email.');
+ document.getElementById('e-ch').textContent=ch?'':(ok=false,'Please choose a challenge.');
+ if(!ok)return;
+ const c=C.find(x=>x.id===ch.value);
+ regbox.innerHTML=`<div class="done" tabindex="-1" id="done"><h3>Thanks, ${esc(n.split(' ')[0])}!</h3><p>Your interest in <b>${esc(c.title)}</b> (${esc(form.elements.mode.value)}) is noted in this browser. Official registration opens with the event announcement, and details will go to <b>${esc(m)}</b>.</p><button class="btn ghost" id="again">Edit details</button></div>`;
+ document.getElementById('done').focus();
+ document.getElementById('again').onclick=()=>location.reload();
+});
+
+/* ---------- Nav, scroll ---------- */
+const burger=document.getElementById('burger'),links=document.getElementById('links'),hdr=document.getElementById('top'),totop=document.getElementById('totop');
+burger.onclick=()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')};
+links.onclick=e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}};
+totop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+const secs=['about','timeline','path','challenges','faq','register'].map(id=>document.getElementById(id));
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const y=scrollY;hdr.classList.toggle('sh',y>10);totop.classList.toggle('show',y>700);let on='';secs.forEach(s=>{if(s.offsetTop-120<=y)on=s.id});links.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on&&!a.classList.contains('btn')));tl()})},{passive:true});
+tl();
+
+/* ---------- Reveal ---------- */
+if(!reduce&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('hide');io.unobserve(en.target)}}),{threshold:.15});
+ document.querySelectorAll('.rv,.ev').forEach(r=>{if(r.getBoundingClientRect().top>innerHeight){r.classList.add('hide');io.observe(r)}});
+}
+}
+</script>
+</body>
+</html>
