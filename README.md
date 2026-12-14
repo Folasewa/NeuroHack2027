@@ -4,7 +4,7 @@
 
 📍 CTU, Prague  ·  📅 March 2027  ·  🌐 Hybrid (on site and online)
 
-🔗 **Website:** `https://<your-username>.github.io/<repository-name>/`
+🔗 **Website:** `https://folasewa.github.io/NeuroHack2027/>/`
 
 ---
 
