@@ -4,7 +4,7 @@
 
 📍 CTU, Prague  ·  📅 March 2027  ·  🌐 Hybrid (on site and online)
 
-🔗 **Website:** `https://folasewa.github.io/NeuroHack2027/`
+🔗 **Website:** `https://<your-username>.github.io/<repository-name>/`
 
 ---
 
@@ -191,9 +191,9 @@ Prize details will be announced with registration.
 
 ## Sponsors
 
-NeuroHack is made possible by organisations that support open neuroscience. Sponsors will be announced soon.
+NeuroHack 2027 is supported by the OP JAK programme (Operational Programme Jan Amos Komenský, co-funded by the European Union). We are looking for more partners who share our commitment to open neuroscience.
 
-Interested in sponsoring? Contact the organising team.
+Interested in sponsoring? Contact **abdulfol@cvut.cz**.
 
 ---
 
@@ -234,6 +234,23 @@ If you use these datasets, during NeuroHack or afterwards, please cite the origi
 
 ## Organisers and contact
 
-NeuroHack is organised by the **AiD group** at the **Czech Technical University in Prague (CTU)**.
+NeuroHack 2027 is hosted by the **AiD Group (Analysis and Interpretation of Biomedical Data)**
+Department of Cybernetics · Faculty of Electrical Engineering
+**Czech Technical University in Prague** (České vysoké učení technické v Praze)
 
-For questions about the competition, the challenges or sponsorship, contact the organising team.
+**Venue:** CTU Charles Square campus, Karlovo náměstí 13, 121 35 Prague 2, Czech Republic
+
+### Organising committee
+
+| Name | Role | Affiliation | Contact |
+|---|---|---|---|
+| Assoc. Prof. Daniel Novák, Ph.D. | Team lead | Head of the AiD Group, Department of Cybernetics, FEE CTU | xnovakd1@fel.cvut.cz |
+| Folasewa Abdulsalam | Project manager | PhD researcher, Marie Skłodowska-Curie doctoral fellow, AiD Group, FEE CTU | abdulfol@cvut.cz |
+
+The scientific committee and jury, challenge leaders and mentors will be announced on the website.
+
+### Funding
+
+NeuroHack 2027 is supported by a project of the Operational Programme Jan Amos Komenský (OP JAK), co-funded by the European Union. We welcome additional sponsors: contact **abdulfol@cvut.cz**.
+
+**Contact:** abdulfol@cvut.cz
